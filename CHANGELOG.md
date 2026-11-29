@@ -2,6 +2,10 @@
 
 Test builds of the Platebit Coach fork (branch `feature/jarvis`). Each version is published as a GitHub Release (`build-<versionCode>`) and arrives inside the app; the in-app "What's new" is in Greek (`release-notes/`).
 
+## 2.4.1 (149)
+- Version 2.4.1: phone `versionCode` 149, watch 1000149, watch faces 2000149, all "2.4.1".
+- Pro AI Cloud coach messages: one user message counts once. The coach's food-lookup rounds (`CoachLookup`, up to 2) and the card repair send `X-Platebit-Kind: more` (Cloud only, `AiService.chat(more = true)`); the Worker's `kindOf` makes them kind `more`: counted as requests and spend (day and month USD caps still apply), never as `month_chats`/`month_scans`, and not refused by `month_chats`. Local usage counts them once too. Before, one message could count up to 4 times (and a photo question's rounds as extra scans). Tests: `logic.test.js`.
+
 ## 2.4.0 (148)
 - Version 2.4.0: phone `versionCode` 148, watch 1000148, watch faces 2000148, all "2.4.0". From the 22/11 safety, logic and assumptions review.
 - Calorie safety (`domain/CalorieSafety`): one last gate after `PlanEngine.targets` (own macros, old profiles' `customKcal`) and after `WeekdayCalories` in `PlanRepository`: never under 1200/1500 kcal (or the burn), and never under maintenance while pregnant/breastfeeding/no-loss-goal, under 18 or with BMI < 18.5. Coach `set_calories` says what the plan keeps and why; the calorie and macro dialogs warn before saving. Goal weight never under BMI 18.5 (under 18: never under the weight now), in setup and from the coach. Minimum age 16 (setup, coach `set_profile`); under 18 no "Lose fat", no pace step, no GLP-1 mode (`setGlp1Mode` refuses; the GLP-1 screen says it's for adults; one already on stays). The coach gets SAFETY lines and the day's minimum. Smart target check-ins use the same rule. Tests: `CalorieSafetyTest`.
