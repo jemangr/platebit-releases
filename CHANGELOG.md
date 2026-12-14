@@ -2,6 +2,10 @@
 
 Test builds of the Platebit Coach fork (branch `feature/jarvis`). Each version is published as a GitHub Release (`build-<versionCode>`) and arrives inside the app; the in-app "What's new" is in Greek (`release-notes/`).
 
+## 2.4.2 (150)
+- Version 2.4.2: phone `versionCode` 150, watch 1000150, watch faces 2000150, all "2.4.2".
+- Settings → About → "Licences" (audit 14/12 Μ11): a dialog with the texts in `assets/licenses/` (original Platebit MIT, Inter OFL, free-exercise-db Unlicense), translated in all 7 languages (`GreekRelease242`, `i18n/*.json`).
+
 ## 2.4.1 (149)
 - Version 2.4.1: phone `versionCode` 149, watch 1000149, watch faces 2000149, all "2.4.1".
 - Pro AI Cloud coach messages: one user message counts once. The coach's food-lookup rounds (`CoachLookup`, up to 2) and the card repair send `X-Platebit-Kind: more` (Cloud only, `AiService.chat(more = true)`); the Worker's `kindOf` makes them kind `more`: counted as requests and spend (day and month USD caps still apply), never as `month_chats`/`month_scans`, and not refused by `month_chats`. Local usage counts them once too. Before, one message could count up to 4 times (and a photo question's rounds as extra scans). Tests: `logic.test.js`.
