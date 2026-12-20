@@ -2,6 +2,10 @@
 
 Test builds of the Platebit Coach fork (branch `feature/jarvis`). Each version is published as a GitHub Release (`build-<versionCode>`) and arrives inside the app; the in-app "What's new" is in Greek (`release-notes/`).
 
+## 2.4.6 (154)
+- Version 2.4.6: phone `versionCode` 154, watch 1000154, watch faces 2000154, all "2.4.6".
+- Lifted weights shown to people follow the app's language (Q1 PB-W05-01: «47.5 × 10, 10» and «0.82×» in Greek): new `Units.loadShown` (NumberFormat of the app locale, ≤1 decimal) in the last-time line (`WorkoutLogs.describe`), the previous-sets line while logging, the PC report/export pages and the spoken cues; the strength ratio on the exercise page uses the app locale too. Number fields keep `Units.loadNumber` (typed form). Tests: `LoadNumbersTest`.
+
 ## 2.4.5 (153)
 - Version 2.4.5: phone `versionCode` 153, watch 1000153, watch faces 2000153, all "2.4.5".
 - Steps from Health Connect (Q1 PB-W09): Health Connect's daily totals (`aggregateGroupByPeriod`) only count apps on its priority list, and a failed totals request left every day without steps, so the Activity card showed only the sports estimate. Days with no steps in the totals are now filled from the `StepsRecord`s themselves (`readAllSteps`, paged, 20×5000 max): each app's records added up, the larger app per day wins, never the sum (`StepRecords.perDay` / `fill`, >150.000/day dropped).
