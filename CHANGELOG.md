@@ -2,6 +2,10 @@
 
 Test builds of the Platebit Coach fork (branch `feature/jarvis`). Each version is published as a GitHub Release (`build-<versionCode>`) and arrives inside the app; the in-app "What's new" is in Greek (`release-notes/`).
 
+## 2.4.4 (152)
+- Version 2.4.4: phone `versionCode` 152, watch 1000152, watch faces 2000152, all "2.4.4".
+- Weekly/period PDF report (Q1 scenario PB-W08-03): one row for every day of the period (`Reports.calendar`), empty days included (a week showed 6 rows); training = Health Connect days merged with the workouts and sports logged in Platebit (`Reports.mergeTraining`, larger minute count per day, never the sum), plus a "Training" section per day with the kinds (basketball logged by hand was missing); numbers and dates in the app's language (`Reports.shown`, `Reports.locale`): Greek "89,6" / "1.447". CSV keeps `Reports.num` (dot, no grouping). Tests: `ReportsTest`.
+
 ## 2.4.2 (150)
 - Version 2.4.2: phone `versionCode` 150, watch 1000150, watch faces 2000150, all "2.4.2".
 - Settings → About → "Licences" (audit 14/12 Μ11): a dialog with the texts in `assets/licenses/` (original Platebit MIT, Inter OFL, free-exercise-db Unlicense), translated in all 7 languages (`GreekRelease242`, `i18n/*.json`).
