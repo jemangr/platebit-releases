@@ -2,6 +2,11 @@
 
 Test builds of the Platebit Coach fork (branch `feature/jarvis`). Each version is published as a GitHub Release (`build-<versionCode>`) and arrives inside the app; the in-app "What's new" is in Greek (`release-notes/`).
 
+## 2.4.5 (153)
+- Version 2.4.5: phone `versionCode` 153, watch 1000153, watch faces 2000153, all "2.4.5".
+- Steps from Health Connect (Q1 PB-W09): Health Connect's daily totals (`aggregateGroupByPeriod`) only count apps on its priority list, and a failed totals request left every day without steps, so the Activity card showed only the sports estimate. Days with no steps in the totals are now filled from the `StepsRecord`s themselves (`readAllSteps`, paged, 20×5000 max): each app's records added up, the larger app per day wins, never the sum (`StepRecords.perDay` / `fill`, >150.000/day dropped).
+- Weigh-ins from Health Connect (Q1 PB-W09: 85,2 g became 0,1 kg and moved the calorie target): `WeighInCheck` before `logWeight`. 20–350 kg only; outside that, a reading that fits in grams/kilograms/pounds is offered corrected (`Reason.UNIT`); inside it, a change from the last weigh-in above max(3 kg, 5%) + 0,15 kg/day (≤60 days) waits too (`Reason.BIG_CHANGE`). Waiting ones in `HealthConnect.weighInChecks` (prefs `weigh_in_checks`), shown one at a time on Today (`WeighInCheckCard`: «Προσθήκη» / «Παράλειψη»; a skipped one is never asked again, `weigh_in_skipped`). The day's `weightKg` from Health Connect shows only readings in range. Texts in 7 languages (`GreekRelease245`, `i18n/*.json`). Tests: `HealthChecksTest`.
+
 ## 2.4.4 (152)
 - Version 2.4.4: phone `versionCode` 152, watch 1000152, watch faces 2000152, all "2.4.4".
 - Weekly/period PDF report (Q1 scenario PB-W08-03): one row for every day of the period (`Reports.calendar`), empty days included (a week showed 6 rows); training = Health Connect days merged with the workouts and sports logged in Platebit (`Reports.mergeTraining`, larger minute count per day, never the sum), plus a "Training" section per day with the kinds (basketball logged by hand was missing); numbers and dates in the app's language (`Reports.shown`, `Reports.locale`): Greek "89,6" / "1.447". CSV keeps `Reports.num` (dot, no grouping). Tests: `ReportsTest`.

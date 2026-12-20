@@ -6177,5 +6177,11 @@
  "Original Platebit project (MIT License)": "Projet Platebit d'origine (licence MIT)",
  "Inter font (SIL Open Font License)": "Police Inter (SIL Open Font License)",
  "free-exercise-db (The Unlicense)": "free-exercise-db (The Unlicense)",
- "food": "repas"
+ "food": "repas",
+ "Weigh-in from Health Connect": "Pesée depuis Health Connect",
+ "Is this weight right?": "Ce poids est-il correct ?",
+ "Another app wrote %s for %s, which can't be a person's weight. It looks like a wrong unit: did you mean %s?": "Une autre app a écrit %s pour %s, ce qui ne peut pas être le poids d'une personne. Cela ressemble à une mauvaise unité : vouliez-vous dire %s ?",
+ "Another app wrote %s for %s, far from your last weigh-in (%s). It isn't added until you say so, so your calorie target doesn't change by mistake.": "Une autre app a écrit %s pour %s, loin de votre dernière pesée (%s). Rien n'est ajouté sans votre accord, pour que votre objectif de calories ne change pas par erreur.",
+ "%s more to check": "Encore %s à vérifier",
+ "Add %s": "Ajouter %s"
 }
