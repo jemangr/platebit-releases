@@ -2,6 +2,12 @@
 
 Test builds of the Platebit Coach fork (branch `feature/jarvis`). Each version is published as a GitHub Release (`build-<versionCode>`) and arrives inside the app; the in-app "What's new" is in Greek (`release-notes/`).
 
+## 2.4.7 (155)
+- Version 2.4.7: phone `versionCode` 155, watch 1000155, watch faces 2000155, all "2.4.7".
+- The watch alone speaks its own language (Q1 PB-W10: a watch with no phone showed «On the watch alone» in English on a Greek watch): the watch's words came only from the phone (`WatchState.labels`). New generated `wear/.../SoloLabels.kt` (`SOLO_LABELS`, lang → key → text, from `WearSync.LABELS` and the phone's translations); `label()` = phone's word → `soloLabel()` in `Locale.getDefault()` → English. `WatchSoloLabelsTest` (app) fails when the file and the phone disagree.
+- Decimals on the watch (km, litres, kg, lb) use the watch locale instead of `Locale.ROOT`; times stay as they were.
+- Walks (Q1 PB-W12/W13): a walk under 60″ with < 50 steps was dropped silently at «Τέλος»; `Walk.tooShortToSave()` is now shared by `WalkService.save()` and the walk screen, which warns in red on the confirm step. A phone with no step sensor (`noStepSensor`) says the distance comes from GPS instead of asking for the Physical activity permission. Greek «%s min» → «%s λεπ.» (was «1 λεπτά»). Texts in 7 languages (`GreekRelease247`, `i18n/*.json`).
+
 ## 2.4.6 (154)
 - Version 2.4.6: phone `versionCode` 154, watch 1000154, watch faces 2000154, all "2.4.6".
 - Lifted weights shown to people follow the app's language (Q1 PB-W05-01: «47.5 × 10, 10» and «0.82×» in Greek): new `Units.loadShown` (NumberFormat of the app locale, ≤1 decimal) in the last-time line (`WorkoutLogs.describe`), the previous-sets line while logging, the PC report/export pages and the spoken cues; the strength ratio on the exercise page uses the app locale too. Number fields keep `Units.loadNumber` (typed form). Tests: `LoadNumbersTest`.

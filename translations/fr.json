@@ -6183,5 +6183,7 @@
  "Another app wrote %s for %s, which can't be a person's weight. It looks like a wrong unit: did you mean %s?": "Une autre app a écrit %s pour %s, ce qui ne peut pas être le poids d'une personne. Cela ressemble à une mauvaise unité : vouliez-vous dire %s ?",
  "Another app wrote %s for %s, far from your last weigh-in (%s). It isn't added until you say so, so your calorie target doesn't change by mistake.": "Une autre app a écrit %s pour %s, loin de votre dernière pesée (%s). Rien n'est ajouté sans votre accord, pour que votre objectif de calories ne change pas par erreur.",
  "%s more to check": "Encore %s à vérifier",
- "Add %s": "Ajouter %s"
+ "Add %s": "Ajouter %s",
+ "This phone doesn't count steps: the distance comes from GPS.": "Ce téléphone ne compte pas les pas : la distance vient du GPS.",
+ "Under a minute: this walk won't be saved.": "Moins d'une minute : cette marche ne sera pas enregistrée."
 }
