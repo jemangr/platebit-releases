@@ -6185,5 +6185,6 @@
  "%s more to check": "Altre %s da controllare",
  "Add %s": "Aggiungi %s",
  "This phone doesn't count steps: the distance comes from GPS.": "Questo telefono non conta i passi: la distanza viene dal GPS.",
- "Under a minute: this walk won't be saved.": "Meno di un minuto: questa camminata non verrà salvata."
+ "Under a minute: this walk won't be saved.": "Meno di un minuto: questa camminata non verrà salvata.",
+ "No screen from Android? Tap «Use Android's installer».": "Nessuna schermata di Android? Tocca «Usa il programma di installazione di Android»."
 }

@@ -2,6 +2,10 @@
 
 Test builds of the Platebit Coach fork (branch `feature/jarvis`). Each version is published as a GitHub Release (`build-<versionCode>`) and arrives inside the app; the in-app "What's new" is in Greek (`release-notes/`).
 
+## 2.4.8 (156)
+- Version 2.4.8: phone `versionCode` 156, watch 1000156, watch faces 2000156, all "2.4.8".
+- In-app update stuck on «Επιβεβαίωσε στην οθόνη του Android» (Giannis 20/12, 2.4.2 → 2.4.6 on a Samsung, twice): Android's confirm screen was only started from `InstallReceiver`, which newer Android may refuse silently, and the dialog stayed `Installing` for good (closing it left the state there, so every later check returned early until a restart). Now `UpdateState.Installing.confirm` carries the screen and the dialog opens it from the activity (`LaunchedEffect`); the dialog offers «Εγκατάσταση με το Android» (`installWithSystem`) while waiting; closing calls `leaveInstalling()` (back to Available); any other exception in `downloadAndInstall` ends in `Failed` with the system installer. Text in 7 languages (`GreekRelease248`, `i18n/*.json`).
+
 ## 2.4.7 (155)
 - Version 2.4.7: phone `versionCode` 155, watch 1000155, watch faces 2000155, all "2.4.7".
 - The watch alone speaks its own language (Q1 PB-W10: a watch with no phone showed «On the watch alone» in English on a Greek watch): the watch's words came only from the phone (`WatchState.labels`). New generated `wear/.../SoloLabels.kt` (`SOLO_LABELS`, lang → key → text, from `WearSync.LABELS` and the phone's translations); `label()` = phone's word → `soloLabel()` in `Locale.getDefault()` → English. `WatchSoloLabelsTest` (app) fails when the file and the phone disagree.
